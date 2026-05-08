@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>LUMIÈRE — Γυναικεία Μόδα</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,300;0,6..96,400;1,6..96,300;1,6..96,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#faf8f4;
+  --white:#ffffff;
+  --ink:#111110;
+  --ink2:#2a2a28;
+  --muted:#999890;
+  --border:#e8e4da;
+  --rose:#c4856a;
+  --rose-lt:#d4a090;
+  --taupe:#b8b0a0;
+  --serif:'Bodoni Moda',Georgia,serif;
+  --sans:'Jost',sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --ease2:cubic-bezier(.4,0,.2,1);
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);overflow-x:hidden;cursor:none}
+
+/* Cursor */
+.cur{width:6px;height:6px;background:var(--ink);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transition:transform .1s,background .2s}
+.cur-ring{width:32px;height:32px;border:1px solid rgba(17,17,16,.3);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998}
+.cur.h{transform:translate(-50%,-50%) scale(3);background:var(--rose);opacity:.5}
+.cur-ring.h{transform:translate(-50%,-50%) scale(.3);opacity:0}
+
+/* ── Top Bar ── */
+.topbar{background:var(--ink);color:rgba(255,255,255,.7);text-align:center;padding:.5rem;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;font-weight:300}
+.topbar strong{color:#fff}
+
+/* ── Nav ── */
+header{background:var(--cream);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:200;transition:background .3s}
+.nav-wrap{max-width:1400px;margin:0 auto;padding:0 2.5rem;display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{font-family:var(--serif);font-size:1.8rem;font-weight:400;letter-spacing:.15em;color:var(--ink);text-decoration:none;font-style:italic}
+.nav-center{display:flex;gap:3rem}
+.nav-center a{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-decoration:none;font-weight:400;transition:color .2s;position:relative}
+.nav-center a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1px;background:var(--rose);transition:width .3s}
+.nav-center a:hover{color:var(--ink)}
+.nav-center a:hover::after{width:100%}
+.nav-right{display:flex;align-items:center;gap:1.2rem}
+.nav-icon{background:none;border:none;cursor:none;color:var(--muted);transition:color .2s;display:flex;align-items:center;position:relative;padding:.3rem}
+.nav-icon:hover{color:var(--rose)}
+.cart-dot{position:absolute;top:2px;right:2px;width:8px;height:8px;background:var(--rose);border-radius:50%;font-size:.55rem;display:flex;align-items:center;justify-content:center;color:#fff}
+
+/* ── Hero ── */
+.hero{height:92vh;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.hero-left{position:relative;overflow:hidden;background:var(--ink2);display:flex;align-items:flex-end;padding:3rem}
+.hero-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:.25}
+.hero-bg-text{font-family:var(--serif);font-size:28vw;font-weight:300;color:#fff;line-height:.8;font-style:italic;user-select:none}
+.hero-content{position:relative;z-index:1}
+.hero-season{font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:var(--rose-lt);margin-bottom:1.2rem;font-weight:400}
+.hero-title{font-family:var(--serif);font-size:clamp(3rem,5vw,5.5rem);font-weight:300;color:#fff;line-height:1;margin-bottom:1.5rem;font-style:italic}
+.hero-cta{display:inline-flex;align-items:center;gap:.8rem;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:.4rem;transition:border-color .3s,gap .3s}
+.hero-cta:hover{border-color:#fff;gap:1.2rem}
+.hero-right{display:grid;grid-template-rows:1fr 1fr}
+.hero-r-top{background:#e8e0d5;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.hero-r-bot{background:#d4cfc6;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.hero-r-top::before,.hero-r-bot::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 60% 40%,rgba(196,133,106,.15),transparent 60%)}
+.hero-prod-preview{text-align:center;position:relative;z-index:1}
+.hero-emoji{font-size:5rem;display:block;margin-bottom:.8rem;animation:float 4s ease-in-out infinite}
+.hero-prod-label{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ink2);font-weight:400}
+.hero-prod-price{font-family:var(--serif);font-size:1.3rem;color:var(--rose);font-style:italic;margin-top:.2rem}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* ── Marquee ── */
+.marquee-wrap{background:var(--rose);padding:.7rem 0;overflow:hidden;white-space:nowrap}
+.marquee-track{display:inline-flex;animation:marquee 20s linear infinite;gap:0}
+.marquee-item{font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;color:#fff;font-weight:300;padding:0 2rem}
+.marquee-dot{color:rgba(255,255,255,.4)}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── Section Commons ── */
+.container{max-width:1400px;margin:0 auto;padding:0 2.5rem}
+.sec-label{font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:var(--rose);font-weight:400;margin-bottom:.8rem}
+.sec-title{font-family:var(--serif);font-size:clamp(2rem,3.5vw,3.2rem);font-weight:300;line-height:1.1;font-style:italic}
+
+/* ── Categories ── */
+.cats-section{padding:5rem 0}
+.cats-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.5rem}
+.view-all{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--border);padding-bottom:.2rem;transition:color .2s,border-color .2s}
+.view-all:hover{color:var(--rose);border-color:var(--rose)}
+.cats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border)}
+.cat-card{background:var(--cream);aspect-ratio:3/4;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:1.8rem;text-decoration:none;position:relative;overflow:hidden;transition:transform .4s var(--ease)}
+.cat-card:hover{transform:scale(.98)}
+.cat-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:6rem;opacity:.15;transition:transform .6s var(--ease),opacity .4s}
+.cat-card:hover .cat-bg{transform:scale(1.1);opacity:.2}
+.cat-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(17,17,16,.5) 0%,transparent 50%)}
+.cat-info{position:relative;z-index:1;text-align:center}
+.cat-name{font-family:var(--serif);font-size:1.2rem;font-weight:300;color:#fff;font-style:italic;display:block;margin-bottom:.2rem}
+.cat-count{font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.cat-card:nth-child(1) .cat-bg-color{background:#c4a882}
+.cat-card:nth-child(2) .cat-bg-color{background:#9fb5a0}
+.cat-card:nth-child(3) .cat-bg-color{background:#b5a5c0}
+.cat-card:nth-child(4) .cat-bg-color{background:#c0a5a0}
+.cat-bg-color{position:absolute;inset:0}
+
+/* ── Products ── */
+.products-section{padding:5rem 0;background:var(--white)}
+.products-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:2.5rem;flex-wrap:wrap;gap:1rem}
+.filter-tabs{display:flex;gap:0;border:1px solid var(--border);border-radius:2px;overflow:hidden}
+.filter-tab{padding:.5rem 1.3rem;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;background:none;border:none;border-right:1px solid var(--border);cursor:none;color:var(--muted);transition:all .2s;font-family:var(--sans)}
+.filter-tab:last-child{border-right:none}
+.filter-tab.active,.filter-tab:hover{background:var(--ink);color:#fff}
+.sort-wrap{display:flex;align-items:center;gap:.8rem}
+.sort-label{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.sort-sel{border:1px solid var(--border);background:var(--white);font-family:var(--sans);font-size:.78rem;color:var(--ink);padding:.4rem .8rem;outline:none;cursor:pointer}
+.sort-sel:focus{border-color:var(--rose)}
+.prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+
+/* ── Product Card ── */
+.pcard{background:var(--cream);position:relative;cursor:none}
+.pcard-img{aspect-ratio:3/4;background:var(--border);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.pcard-img-inner{font-size:4.5rem;transition:transform .6s var(--ease)}
+.pcard:hover .pcard-img-inner{transform:scale(1.05) translateY(-6px)}
+.pcard-badge{position:absolute;top:.8rem;left:.8rem;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;padding:.3rem .7rem;font-weight:400}
+.badge-new2{background:var(--ink);color:#fff}
+.badge-sale2{background:var(--rose);color:#fff}
+.badge-exc{background:transparent;border:1px solid var(--ink);color:var(--ink)}
+.pcard-actions{position:absolute;bottom:.8rem;left:.8rem;right:.8rem;display:flex;gap:.5rem;opacity:0;transform:translateY(8px);transition:all .3s var(--ease)}
+.pcard:hover .pcard-actions{opacity:1;transform:translateY(0)}
+.pact-btn{flex:1;background:rgba(250,248,244,.92);backdrop-filter:blur(4px);border:none;padding:.6rem;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;cursor:none;font-family:var(--sans);transition:background .2s,color .2s}
+.pact-btn:hover{background:var(--ink);color:#fff}
+.pact-wish{width:36px;background:rgba(250,248,244,.92);backdrop-filter:blur(4px);border:none;display:flex;align-items:center;justify-content:center;cursor:none;font-size:.9rem;transition:background .2s}
+.pact-wish:hover{background:var(--rose);color:#fff}
+.pcard-info{padding:1rem 0 .5rem}
+.pcard-brand{font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:.2rem}
+.pcard-name{font-family:var(--serif);font-size:.95rem;font-weight:300;font-style:italic;color:var(--ink);margin-bottom:.4rem;line-height:1.3}
+.pcard-sizes{display:flex;gap:.3rem;margin-bottom:.5rem}
+.sz{font-size:.6rem;border:1px solid var(--border);padding:.15rem .4rem;color:var(--muted);cursor:none;transition:all .2s}
+.sz:hover{border-color:var(--ink);color:var(--ink)}
+.sz.out{text-decoration:line-through;opacity:.4}
+.pcard-footer{display:flex;align-items:center;justify-content:space-between}
+.pcard-price{font-size:1rem;font-weight:400;color:var(--ink)}
+.pcard-price-old{font-size:.78rem;color:var(--muted);text-decoration:line-through;margin-left:.4rem}
+.pcard-price-rose{color:var(--rose)}
+.pcard-rating{display:flex;gap:.15rem}
+.star{color:var(--taupe);font-size:.65rem}
+.star.on{color:var(--rose)}
+
+/* ── Lookbook ── */
+.lookbook{padding:6rem 0;background:var(--ink2)}
+.look-header{text-align:center;margin-bottom:3rem}
+.look-header .sec-label{color:var(--rose-lt)}
+.look-header .sec-title{color:#fff}
+.look-grid{display:grid;grid-template-columns:1fr 2fr 1fr;gap:1px;background:rgba(255,255,255,.1)}
+.look-item{background:var(--ink2);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;cursor:none}
+.look-item.tall{aspect-ratio:2/3}
+.look-item.short{aspect-ratio:3/4}
+.look-item:nth-child(2){grid-row:span 2;aspect-ratio:auto}
+.look-inner{text-align:center;padding:2rem;position:relative;z-index:1}
+.look-emoji{font-size:5rem;margin-bottom:1.5rem;display:block;opacity:.9}
+.look-num{font-family:var(--serif);font-size:.8rem;font-style:italic;color:var(--rose-lt);margin-bottom:.5rem}
+.look-title{font-family:var(--serif);font-size:1.4rem;font-weight:300;color:#fff;font-style:italic;margin-bottom:.3rem}
+.look-price{font-size:.78rem;color:var(--taupe)}
+.look-item-overlay{position:absolute;inset:0;background:rgba(0,0,0,.2);opacity:0;transition:opacity .3s;display:flex;align-items:center;justify-content:center}
+.look-item:hover .look-item-overlay{opacity:1}
+.look-shop-btn{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:#fff;border:1px solid rgba(255,255,255,.5);padding:.6rem 1.4rem;background:transparent;cursor:none;font-family:var(--sans);transition:all .2s}
+.look-shop-btn:hover{background:#fff;color:var(--ink)}
+
+/* ── Strip Banner ── */
+.strip-banner{background:var(--rose);padding:4rem 0;text-align:center}
+.strip-banner .sec-title{color:#fff;font-size:clamp(2rem,4vw,3.8rem)}
+.strip-banner p{color:rgba(255,255,255,.8);font-size:.9rem;margin:1rem 0 2rem;letter-spacing:.05em}
+.btn-white{display:inline-flex;align-items:center;gap:.8rem;background:#fff;color:var(--rose);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;padding:.9rem 2.2rem;transition:all .2s}
+.btn-white:hover{background:var(--ink);color:#fff}
+
+/* ── Cart Drawer ── */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:300;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(2px)}
+.overlay.on{opacity:1;pointer-events:all}
+.cart-panel{position:fixed;top:0;right:0;width:400px;max-width:100vw;height:100vh;background:var(--cream);z-index:301;transform:translateX(100%);transition:transform .5s var(--ease);display:flex;flex-direction:column}
+.cart-panel.on{transform:none}
+.cart-head{padding:2rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.cart-head h2{font-family:var(--serif);font-size:1.3rem;font-style:italic;font-weight:300}
+.close-x{background:none;border:none;cursor:none;color:var(--muted);font-size:1.3rem;transition:color .2s;line-height:1}
+.close-x:hover{color:var(--rose)}
+.cart-body{flex:1;overflow-y:auto;padding:1.5rem 2rem}
+.cart-empty-state{text-align:center;padding:3rem 0;color:var(--muted)}
+.empty-icon{font-size:2.5rem;margin-bottom:1rem}
+.citem{display:flex;gap:1rem;padding:1.2rem 0;border-bottom:1px solid var(--border)}
+.citem-img{width:70px;height:90px;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex-shrink:0}
+.citem-body{flex:1}
+.citem-name{font-family:var(--serif);font-size:.9rem;font-style:italic;margin-bottom:.2rem}
+.citem-size{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.citem-price{font-size:.9rem;color:var(--rose);margin-top:.4rem}
+.citem-qty{display:flex;align-items:center;gap:.5rem;margin-top:.5rem}
+.qb{background:var(--border);border:none;width:24px;height:24px;display:flex;align-items:center;justify-content:center;cursor:none;font-size:.8rem;transition:background .2s}
+.qb:hover{background:var(--ink);color:#fff}
+.qnum{font-size:.8rem;min-width:20px;text-align:center}
+.rm-btn{margin-left:auto;background:none;border:none;font-size:.68rem;color:var(--muted);cursor:none;text-decoration:underline;transition:color .2s}
+.rm-btn:hover{color:#e74c3c}
+.cart-foot{padding:1.5rem 2rem;border-top:1px solid var(--border)}
+.ctotal-row{display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:.4rem;color:var(--muted)}
+.ctotal-main{display:flex;justify-content:space-between;font-size:1rem;padding:.8rem 0;border-top:1px solid var(--border);margin-top:.5rem;margin-bottom:1.2rem}
+.ctotal-main span:last-child{font-family:var(--serif);font-style:italic;color:var(--rose);font-size:1.1rem}
+.checkout-cta{width:100%;background:var(--ink);color:#fff;border:none;padding:1.1rem;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;cursor:none;font-family:var(--sans);transition:background .2s}
+.checkout-cta:hover{background:var(--rose)}
+.cart-secure{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center;margin-top:.8rem}
+
+/* ── Toast ── */
+.toast2{position:fixed;bottom:2rem;right:2rem;background:var(--ink);color:#fff;padding:.9rem 1.5rem;font-size:.78rem;letter-spacing:.05em;z-index:400;transform:translateY(120%);transition:transform .4s var(--ease);display:flex;align-items:center;gap:.6rem}
+.toast2.on{transform:none}
+.toast2-dot{width:6px;height:6px;background:var(--rose);border-radius:50%}
+
+/* ── Footer ── */
+footer{background:var(--ink);color:rgba(255,255,255,.45);padding:5rem 0 0}
+.footer-grid{max-width:1400px;margin:0 auto;padding:0 2.5rem 3rem;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4rem}
+.fbrand .logo{color:#fff;font-size:2rem;display:block;margin-bottom:1rem}
+.fbrand p{font-size:.82rem;line-height:1.9;max-width:260px}
+.fcol h4{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:1.2rem;font-weight:400}
+.fcol a{display:block;font-size:.82rem;color:rgba(255,255,255,.4);text-decoration:none;margin-bottom:.5rem;transition:color .2s}
+.fcol a:hover{color:var(--rose-lt)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);max-width:1400px;margin:0 auto;padding:1.5rem 2.5rem;display:flex;justify-content:space-between;font-size:.7rem;flex-wrap:wrap;gap:.5rem}
+.footer-bottom strong{color:rgba(255,255,255,.7)}
+
+/* ── Reveal ── */
+.rev{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rev.vis{opacity:1;transform:none}
+.rev.d1{transition-delay:.1s}.rev.d2{transition-delay:.2s}.rev.d3{transition-delay:.3s}.rev.d4{transition-delay:.4s}
+
+/* ── Responsive ── */
+@media(max-width:1024px){
+  .prod-grid{grid-template-columns:repeat(3,1fr)}
+  .cats-grid{grid-template-columns:repeat(2,1fr)}
+  .look-grid{grid-template-columns:1fr 1fr}
+  .look-item:nth-child(2){grid-row:auto}
+}
+@media(max-width:768px){
+  .hero{grid-template-columns:1fr;height:auto}
+  .hero-left{height:70vh}
+  .hero-right{display:none}
+  .nav-center{display:none}
+  .prod-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  body{cursor:auto}
+  .cur,.cur-ring{display:none}
+}
+@media(max-width:480px){
+  .prod-grid{grid-template-columns:1fr 1fr;gap:.8rem}
+  .cats-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="curR"></div>
+
+<!-- Top Bar -->
+<div class="topbar">🚚 Δωρεάν αποστολή από <strong>49€</strong> · Εντός Ελλάδας</div>
+
+<!-- Header -->
+<header>
+  <div class="nav-wrap">
+    <a href="#" class="logo">Lumière</a>
+    <nav class="nav-center">
+      <a href="#">Νέα</a>
+      <a href="#">Ρούχα</a>
+      <a href="#">Αξεσουάρ</a>
+      <a href="#">Προσφορές</a>
+      <a href="#">Lookbook</a>
+    </nav>
+    <div class="nav-right">
+      <button class="nav-icon" title="Αναζήτηση">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+      <button class="nav-icon" title="Αγαπημένα">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </button>
+      <button class="nav-icon" id="cartBtn" title="Καλάθι">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-dot" id="cartDot">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-bg"><div class="hero-bg-text">SS</div></div>
+    <div class="hero-content">
+      <div class="hero-season">Spring/Summer Collection 2025</div>
+      <h1 class="hero-title">Η μόδα<br>σε νέο<br>επίπεδο.</h1>
+      <a href="#products" class="hero-cta">Ανακάλυψε τη συλλογή →</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-r-top">
+      <div class="hero-prod-preview">
+        <span class="hero-emoji">👗</span>
+        <div class="hero-prod-label">Midi Φόρεμα Linen</div>
+        <div class="hero-prod-price">89,00€</div>
+      </div>
+    </div>
+    <div class="hero-r-bot">
+      <div class="hero-prod-preview">
+        <span class="hero-emoji" style="animation-delay:.8s">👜</span>
+        <div class="hero-prod-label">Τσάντα Structured</div>
+        <div class="hero-prod-price">145,00€</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Νέα Συλλογή</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Δωρεάν Αποστολή</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Exclusive Pieces</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Ελληνικό Brand</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Νέα Συλλογή</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Δωρεάν Αποστολή</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Exclusive Pieces</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Ελληνικό Brand</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Νέα Συλλογή</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Δωρεάν Αποστολή</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Exclusive Pieces</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Ελληνικό Brand</span><span class="marquee-dot">·</span>
+  </div>
+</div>
+
+<!-- Categories -->
+<section class="cats-section">
+  <div class="container">
+    <div class="cats-header rev">
+      <div><div class="sec-label">Shop by category</div><h2 class="sec-title">Τι ψάχνεις;</h2></div>
+      <a href="#" class="view-all">Όλες οι κατηγορίες →</a>
+    </div>
+    <div class="cats-grid">
+      <a href="#" class="cat-card rev d1">
+        <div class="cat-bg-color" style="background:#c4b8a8"></div>
+        <div class="cat-bg">👗</div>
+        <div class="cat-overlay"></div>
+        <div class="cat-info"><span class="cat-name">Φορέματα</span><span class="cat-count">48 προϊόντα</span></div>
+      </a>
+      <a href="#" class="cat-card rev d2">
+        <div class="cat-bg-color" style="background:#a8b4a8"></div>
+        <div class="cat-bg">👚</div>
+        <div class="cat-overlay"></div>
+        <div class="cat-info"><span class="cat-name">Μπλούζες</span><span class="cat-count">62 προϊόντα</span></div>
+      </a>
+      <a href="#" class="cat-card rev d3">
+        <div class="cat-bg-color" style="background:#b4a8c0"></div>
+        <div class="cat-bg">👖</div>
+        <div class="cat-overlay"></div>
+        <div class="cat-info"><span class="cat-name">Παντελόνια</span><span class="cat-count">35 προϊόντα</span></div>
+      </a>
+      <a href="#" class="cat-card rev d4">
+        <div class="cat-bg-color" style="background:#c0a8a8"></div>
+        <div class="cat-bg">👜</div>
+        <div class="cat-overlay"></div>
+        <div class="cat-info"><span class="cat-name">Αξεσουάρ</span><span class="cat-count">29 προϊόντα</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Products -->
+<section class="products-section" id="products">
+  <div class="container">
+    <div class="products-nav rev">
+      <div><div class="sec-label">Νέες αφίξεις</div><h2 class="sec-title">New In</h2></div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:.8rem">
+        <div class="filter-tabs">
+          <button class="filter-tab active" onclick="setFilter('all',this)">Όλα</button>
+          <button class="filter-tab" onclick="setFilter('foremata',this)">Φορέματα</button>
+          <button class="filter-tab" onclick="setFilter('blouzes',this)">Μπλούζες</button>
+          <button class="filter-tab" onclick="setFilter('pantelonia',this)">Παντελόνια</button>
+          <button class="filter-tab" onclick="setFilter('aksesuar',this)">Αξεσουάρ</button>
+        </div>
+        <div class="sort-wrap">
+          <span class="sort-label">Ταξινόμηση:</span>
+          <select class="sort-sel"><option>Νεότερα</option><option>Τιμή ↑</option><option>Τιμή ↓</option><option>Bestsellers</option></select>
+        </div>
+      </div>
+    </div>
+    <div class="prod-grid" id="prodGrid"></div>
+  </div>
+</section>
+
+<!-- Lookbook -->
+<section class="lookbook">
+  <div class="container">
+    <div class="look-header rev">
+      <div class="sec-label">Editorial</div>
+      <h2 class="sec-title" style="color:#fff">Spring Lookbook</h2>
+    </div>
+    <div class="look-grid rev">
+      <div class="look-item short">
+        <div class="look-inner">
+          <span class="look-emoji">🌸</span>
+          <div class="look-num">Look 01</div>
+          <div class="look-title">Floral Midi</div>
+          <div class="look-price">95,00€</div>
+        </div>
+        <div class="look-item-overlay"><button class="look-shop-btn">Shop Look</button></div>
+      </div>
+      <div class="look-item tall" style="background:#1e1e1c">
+        <div class="look-inner">
+          <span class="look-emoji" style="font-size:7rem">✨</span>
+          <div class="look-num">Look 02</div>
+          <div class="look-title">The Statement Piece</div>
+          <div class="look-price">από 120,00€</div>
+        </div>
+        <div class="look-item-overlay"><button class="look-shop-btn">Shop Look</button></div>
+      </div>
+      <div class="look-item short">
+        <div class="look-inner">
+          <span class="look-emoji">👒</span>
+          <div class="look-num">Look 03</div>
+          <div class="look-title">Summer Ready</div>
+          <div class="look-price">78,00€</div>
+        </div>
+        <div class="look-item-overlay"><button class="look-shop-btn">Shop Look</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Strip -->
+<div class="strip-banner">
+  <div class="container rev">
+    <h2 class="sec-title">Exclusive collection.<br><em>Μόνο online.</em></h2>
+    <p>Προσφορές έως -40% για εγγεγραμμένους πελάτες</p>
+    <a href="#" class="btn-white">Εγγραφή τώρα →</a>
+  </div>
+</div>
+
+<!-- Cart -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-head">
+    <h2>Καλάθι</h2>
+    <button class="close-x" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-body" id="cartBody">
+    <div class="cart-empty-state"><div class="empty-icon">🛍</div><p style="font-size:.85rem;color:var(--muted)">Το καλάθι σας είναι άδειο</p></div>
+  </div>
+  <div class="cart-foot" id="cartFoot" style="display:none">
+    <div class="ctotal-row"><span>Υποσύνολο</span><span id="cSub">0,00€</span></div>
+    <div class="ctotal-row"><span>Μεταφορικά</span><span>Δωρεάν</span></div>
+    <div class="ctotal-main"><span>Σύνολο</span><span id="cTot">0,00€</span></div>
+    <button class="checkout-cta">Ολοκλήρωση παραγγελίας →</button>
+    <div class="cart-secure">🔒 Ασφαλής πληρωμή · Viva Wallet · Stripe</div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast2" id="toast2"><div class="toast2-dot"></div><span id="toastTxt">Προστέθηκε στο καλάθι</span></div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div class="fbrand">
+      <a href="#" class="logo">Lumière</a>
+      <p>Η γυναικεία μόδα στο καλύτερό της. Επιλεγμένα κομμάτια, αποκλειστικές συλλογές και στυλ που εμπνέει.</p>
+    </div>
+    <div class="fcol"><h4>Κατάστημα</h4><a href="#">Νέα προϊόντα</a><a href="#">Φορέματα</a><a href="#">Προσφορές</a><a href="#">Lookbook</a></div>
+    <div class="fcol"><h4>Πληροφορίες</h4><a href="#">Αποστολές</a><a href="#">Επιστροφές</a><a href="#">FAQ</a><a href="#">Επικοινωνία</a></div>
+    <div class="fcol"><h4>Ακολούθησέ μας</h4><a href="#">Instagram</a><a href="#">Facebook</a><a href="#">TikTok</a><a href="#">Newsletter</a></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Lumière. Κατασκευή από <strong>YourName.gr</strong></span>
+    <span>Πολιτική Απορρήτου · GDPR · Όροι Χρήσης</span>
+  </div>
+</footer>
+
+<script>
+// Cursor
+const cur=document.getElementById('cur'),curR=document.getElementById('curR');
+let mx=0,my=0,fx=0,fy=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.transform=`translate(${mx-3}px,${my-3}px)`});
+(function loop(){fx+=(mx-fx)*.1;fy+=(my-fy)*.1;curR.style.transform=`translate(${fx-16}px,${fy-16}px)`;requestAnimationFrame(loop)})();
+document.querySelectorAll('a,button').forEach(el=>{el.addEventListener('mouseenter',()=>{cur.classList.add('h');curR.classList.add('h')});el.addEventListener('mouseleave',()=>{cur.classList.remove('h');curR.classList.remove('h')})});
+
+// Products Data
+const products=[
+  {id:1,name:'Midi Φόρεμα Linen Blend',brand:'LUMIÈRE',cat:'foremata',sku:'FOR-LIN-001',price:89,oldPrice:null,emoji:'👗',sizes:['XS','S','M','L'],badge:'new2',rating:5},
+  {id:2,name:'Σατέν Μπλούζα Minimal',brand:'LUMIÈRE',cat:'blouzes',sku:'BLZ-SAT-002',price:45,oldPrice:62,emoji:'👚',sizes:['S','M','L','XL'],badge:'sale2',rating:4},
+  {id:3,name:'Flared Παντελόνι High Waist',brand:'LUMIÈRE',cat:'pantelonia',sku:'PAN-FLR-003',price:72,oldPrice:null,emoji:'👖',sizes:['XS','S','M'],badge:null,rating:5},
+  {id:4,name:'Structured Δερμάτινη Τσάντα',brand:'LUMIÈRE',cat:'aksesuar',sku:'TSA-STR-004',price:145,oldPrice:null,emoji:'👜',sizes:null,badge:'exc',rating:5},
+  {id:5,name:'Maxi Floral Φόρεμα',brand:'LUMIÈRE',cat:'foremata',sku:'FOR-FLO-005',price:115,oldPrice:145,emoji:'🌸',sizes:['XS','S','M','L','XL'],badge:'sale2',rating:4},
+  {id:6,name:'Ribbed Crop Top',brand:'LUMIÈRE',cat:'blouzes',sku:'BLZ-RIB-006',price:32,oldPrice:null,emoji:'👙',sizes:['XS','S','M'],badge:'new2',rating:4},
+  {id:7,name:'Wide Leg Linen Παντελόνι',brand:'LUMIÈRE',cat:'pantelonia',sku:'PAN-LIN-007',price:85,oldPrice:null,emoji:'🩱',sizes:['XS','S','M','L'],badge:null,rating:5},
+  {id:8,name:'Gold Chain Κολιέ Layered',brand:'LUMIÈRE',cat:'aksesuar',sku:'KOL-GLD-008',price:28,oldPrice:null,emoji:'📿',sizes:null,badge:'new2',rating:5},
+];
+
+let cart=[], currentFilter='all';
+
+function renderProducts(filter='all'){
+  const grid=document.getElementById('prodGrid');
+  const list=filter==='all'?products:products.filter(p=>p.cat===filter);
+  grid.innerHTML=list.map(p=>`
+    <div class="pcard rev">
+      <div class="pcard-img">
+        ${p.badge?`<span class="pcard-badge badge-${p.badge}">${p.badge==='new2'?'New':p.badge==='sale2'?'Sale':'Exclusive'}</span>`:''}
+        <div class="pcard-img-inner">${p.emoji}</div>
+        <div class="pcard-actions">
+          <button class="pact-btn" onclick="addCart(${p.id})">+ Καλάθι</button>
+          <button class="pact-wish" onclick="showToast('Αποθηκεύτηκε στα αγαπημένα ❤')">♡</button>
+        </div>
+      </div>
+      <div class="pcard-info">
+        <div class="pcard-brand">${p.brand}</div>
+        <div class="pcard-name">${p.name}</div>
+        ${p.sizes?`<div class="pcard-sizes">${p.sizes.map(s=>`<span class="sz">${s}</span>`).join('')}</div>`:'<div style="height:1.2rem"></div>'}
+        <div class="pcard-footer">
+          <div>
+            <span class="pcard-price ${p.oldPrice?'pcard-price-rose':''}">${p.price.toFixed(2)}€</span>
+            ${p.oldPrice?`<span class="pcard-price-old">${p.oldPrice.toFixed(2)}€</span>`:''}
+          </div>
+          <div class="pcard-rating">${Array(5).fill(0).map((_,i)=>`<span class="star ${i<p.rating?'on':''}">★</span>`).join('')}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  // re-observe
+  document.querySelectorAll('.rev:not(.vis)').forEach(el=>ro.observe(el));
+}
+
+function setFilter(f,btn){
+  currentFilter=f;
+  document.querySelectorAll('.filter-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(f);
+}
+
+function addCart(id){
+  const p=products.find(x=>x.id===id);
+  if(!p) return;
+  const ex=cart.find(x=>x.id===id);
+  if(ex) ex.qty++;
+  else cart.push({...p,qty:1,size:p.sizes?p.sizes[0]:'-'});
+  updateCart();
+  showToast(`${p.emoji} ${p.name.split(' ').slice(0,3).join(' ')} προστέθηκε`);
+}
+
+function updateCart(){
+  const count=cart.reduce((s,i)=>s+i.qty,0);
+  document.getElementById('cartDot').textContent=count;
+  const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  document.getElementById('cSub').textContent=total.toFixed(2)+'€';
+  document.getElementById('cTot').textContent=total.toFixed(2)+'€';
+  const body=document.getElementById('cartBody'),foot=document.getElementById('cartFoot');
+  if(!cart.length){
+    body.innerHTML='<div class="cart-empty-state"><div class="empty-icon">🛍</div><p style="font-size:.85rem;color:var(--muted)">Το καλάθι σας είναι άδειο</p></div>';
+    foot.style.display='none';
+  } else {
+    foot.style.display='block';
+    body.innerHTML=cart.map(item=>`
+      <div class="citem">
+        <div class="citem-img">${item.emoji}</div>
+        <div class="citem-body">
+          <div class="citem-name">${item.name}</div>
+          <div class="citem-size">Μέγεθος: ${item.size}</div>
+          <div class="citem-price">${(item.price*item.qty).toFixed(2)}€</div>
+          <div class="citem-qty">
+            <button class="qb" onclick="chQty(${item.id},-1)">−</button>
+            <span class="qnum">${item.qty}</span>
+            <button class="qb" onclick="chQty(${item.id},1)">+</button>
+            <button class="rm-btn" onclick="rmItem(${item.id})">Αφαίρεση</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+}
+
+function chQty(id,d){const i=cart.find(x=>x.id===id);if(!i)return;i.qty+=d;if(i.qty<=0)cart=cart.filter(x=>x.id!==id);updateCart()}
+function rmItem(id){cart=cart.filter(x=>x.id!==id);updateCart()}
+function openCart(){document.getElementById('cartPanel').classList.add('on');document.getElementById('overlay').classList.add('on')}
+function closeCart(){document.getElementById('cartPanel').classList.remove('on');document.getElementById('overlay').classList.remove('on')}
+document.getElementById('cartBtn').onclick=openCart;
+
+let tTimer;
+function showToast(msg){const t=document.getElementById('toast2');document.getElementById('toastTxt').textContent=msg;t.classList.add('on');clearTimeout(tTimer);tTimer=setTimeout(()=>t.classList.remove('on'),2800)}
+
+// Scroll Reveal
+const ro=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:.1});
+document.querySelectorAll('.rev').forEach(el=>ro.observe(el));
+
+renderProducts();
+</script>
+</body>
+</html>
